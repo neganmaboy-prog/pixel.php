@@ -1,0 +1,16 @@
+<?php
+header("Content-Type: image/gif");
+
+// log open
+file_put_contents(
+  "opens.txt",
+  date("Y-m-d H:i:s") . " | " .
+  ($_GET['id'] ?? 'no-id') . " | " .
+  $_SERVER['REMOTE_ADDR'] . "\n",
+  FILE_APPEND
+);
+
+// 1x1 transparent pixel
+echo base64_decode(
+  "R0lGODlhAQABAPAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw=="
+);
